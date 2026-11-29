@@ -495,6 +495,16 @@ function mtfDaily(dp) {
   const path = v.map((x, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(x).toFixed(1)}`).join('');
   return `<svg viewBox="0 0 ${W} ${H}" class="mdp" role="img" aria-label="날짜별 통과 종목 수(1년)"><line x1="4" x2="${W - 56}" y1="${Y(med)}" y2="${Y(med)}" class="med"/><text x="${W - 52}" y="${Y(med) + 4}">중앙 ${med}</text><path d="${path}"/><circle cx="${X(v.length - 1)}" cy="${Y(v[v.length - 1])}" r="3.5"/><text x="${W - 52}" y="${Y(v[v.length - 1]) - 6}" class="lastv">${v[v.length - 1]}</text><text x="4" y="${H - 2}">${md(dp[0][0])}</text><text x="${W - 56}" y="${H - 2}" text-anchor="end">${md(dp[dp.length - 1][0])}</text></svg>`;
 }
+// 갱신 시각과 기준 마감일. 일봉은 UTC 0시(KST 09:00)에 닫히므로, 마지막으로 닫힌 날보다 기준일이 이르면 '갱신 안 됨'으로 표시한다
+function mtfAge(m) {
+  const built = Date.parse(m.built), asof = String(m.asof || '');
+  const lastClosed = new Date(Date.now() - 864e5).toISOString().slice(0, 10);  // 오늘(UTC) 하루 전 = 마지막으로 닫힌 일봉
+  const closeKst = d => { const t = new Date(Date.parse(d + 'T00:00:00Z') + 864e5); return `${t.getUTCMonth() + 1}/${t.getUTCDate()} 09:00 KST`; };
+  const behind = asof && asof < lastClosed;
+  return `<p class="mtfage"><span>갱신 <b class="num">${isFinite(built) ? fmtT(built) + ' KST' : '시각 모름'}</b></span>
+    <span>기준 <b class="num">${esc(md(asof))} 마감</b>(${esc(closeKst(asof))}에 닫힌 일봉)</span>
+    ${behind ? `<span class="age old">${esc(md(lastClosed))} 마감(${esc(closeKst(lastClosed))})이 지났는데 아직 갱신되지 않았습니다</span>` : '<span class="age">마지막 마감까지 반영</span>'}</p>`;
+}
 async function renderMtf() {
   const el = $('#mtf');
   let D; try { D = await loadMtf(); } catch (e) { el.innerHTML = '<p class="empty">MTF 자료를 아직 만들지 못했습니다.</p>'; return; }
@@ -503,9 +513,9 @@ async function renderMtf() {
   const strict = r => r.na + r.nra === r.nj + r.nr;
   const pass = D.rows.filter(r => r.pass), rows = pass.filter(r => (MQ.all || !odd(r)) && (!MQ.ref || strict(r))), hidden = pass.filter(odd);
   const out = D.rows.filter(r => r.ev && r.ev.type === 'exit' && !odd(r));
-  $('#mtfsub').textContent = `모든 판정 TF에서 종가가 SMA50 위인 종목 · 시가총액 큰 순 · ${m.asof} 마감(UTC 0시) · 바이낸스 USDⓈ-M ${m.n}개 중 ${pass.length}개 · 최신만`;
+  $('#mtfsub').textContent = `모든 판정 TF에서 종가가 SMA50 위인 종목 · 시가총액 큰 순 · 바이낸스 USDⓈ-M ${m.n}개 중 ${pass.length}개 · 최신만`;
   const evName = { new: '신규', reentry: '재진입', exit: '이탈' };
-  el.innerHTML = `<div class="mh"><div class="stat"><b>${rows.length}</b><span>통과 종목${hidden.length && !MQ.all ? ` (스테이블·지수 ${hidden.length}개 뺌)` : ''}</span></div><div class="stat"><b>${rows.filter(r => r.ev && r.ev.type !== 'exit').length}</b><span>최근 7개 마감 안에 새로 들어옴</span></div><div class="mdpw">${mtfDaily(D.daily_pass)}<div class="mute" style="font-size:11.5px">날짜별 통과 종목 수(지금 상장된 계약만 · 1년)</div></div></div>
+  el.innerHTML = mtfAge(m) + `<div class="mh"><div class="stat"><b>${rows.length}</b><span>통과 종목${hidden.length && !MQ.all ? ` (스테이블·지수 ${hidden.length}개 뺌)` : ''}</span></div><div class="stat"><b>${rows.filter(r => r.ev && r.ev.type !== 'exit').length}</b><span>최근 7개 마감 안에 새로 들어옴</span></div><div class="mdpw">${mtfDaily(D.daily_pass)}<div class="mute" style="font-size:11.5px">날짜별 통과 종목 수(지금 상장된 계약만 · 1년)</div></div></div>
   <div class="filters"><label><input type="checkbox" id="mr" ${MQ.ref ? 'checked' : ''}> 참고 TF(봉 12~49개)까지 모두 위인 것만 (${pass.filter(r => strict(r) && !odd(r)).length}개)</label>${hidden.length ? `<label><input type="checkbox" id="mi" ${MQ.all ? 'checked' : ''}> 스테이블·지수 계약도 보기 (${hidden.map(r => esc(r.coin || r.sym)).join(', ')})</label>` : ''}</div>
   <div class="mleg"><span><i class="mA"></i>판정 TF(봉 50개 이상) · SMA50 위</span><span><i class="ma"></i>참고(봉 12~49개) · 위</span><span><i class="mb"></i>참고 · 아래</span><span><i class="mn"></i>봉 부족</span><span class="mute">띠 = 1D~1W | 8D~3W | 1M~12M</span></div>
   <div class="scrollx"><table class="tbl mt"><thead><tr><th>시총</th><th>종목</th><th>종가</th><th>20개 TF</th><th>판정 TF</th><th>들어온 때</th><th title="다음 마감 종가가 이 값 아래면 통과에서 빠짐">이탈 기준가 K</th><th>K까지 여유</th><th>가장 약한 TF</th><th>7일</th><th>30일</th></tr></thead><tbody>

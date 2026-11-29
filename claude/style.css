@@ -345,3 +345,7 @@ details.stale[open] summary::before{content:"▾"}
 details.fold{border-top:0;padding-top:0}
 details.fold summary{font-size:12.5px}
 details.fold[open]>summary{margin-bottom:8px}
+
+/* MTF 50선 갱신 시각 (11/29) */
+.mtfage{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:0 0 10px;font-size:13px;color:var(--ink-2)}
+.mtfage b{color:var(--ink)}
