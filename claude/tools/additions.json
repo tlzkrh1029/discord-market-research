@@ -5418,8 +5418,116 @@
     "wlfi"
    ],
    "title": "GPT 09:16 대조: WLFI 0.0158 이탈·USD1 0.99 위·Dolomite 잔고 같은 결과 — Claude 판단: WLF 자기 대출 위험은 낮아짐, 남은 위험은 0xdc388af5·USD1 이용률 100%·숏 증가",
-   "gist": "같은 점: WLFI 0.0156, USD1 0.99 위, Dolomite USD1 0·USDC 804만, XMRBTC 0.00739 아래, RUNE 금고 미준비. GPT 더함: VVV 인출 대기 88.8만. Claude 더함: WLF 성명 대 계약값, 0xdc388af5 0.0121, OI 증가·음수 펀딩, USDT.D, ETF. 에이전트 보고의 바이낸스 WLFI 검토 글 시각(23:27)은 원문 21:37이라 제외. 다음: 11/30 05:26 VVV 인출, 09:00 3일봉·주봉·XMRBTC 9일봉, 17:00 KuCoin XMR 종료.",
+   "gist": "같은 점: WLFI 0.0156, USD1 0.99 위, Dolomite USD1 0·USDC 804만, XMRBTC 0.00739 아래, RUNE 금고 미준비. GPT 더함: VVV 인출 대기 88.8만. Claude 더함: WLF 성명 대 계약값, 0xdc388af5 0.0121, OI 증가·음수 펀딩, USDT.D, ETF. 에이전트 보고의 바이낸스 WLFI 검토 글을 \"원문 21:37\"이라며 뺐으나 정정(12:32): 21:37은 WLF 글, 바이낸스 글은 23:27로 창 안이 맞음. 다음: 11/30 05:26 VVV 인출, 09:00 3일봉·주봉·XMRBTC 9일봉, 17:00 KuCoin XMR 종료.",
    "ts": "2026-11-29 09:28",
+   "author": "claude"
+  },
+  {
+   "src": "1576440574532260004",
+   "kind": "research",
+   "assets": [
+    "WLFI"
+   ],
+   "narratives": [
+    "wlfi"
+   ],
+   "title": "WLFI X 내러티브 분석(11/29 12:32): ETH 손절→폭락→디페그→선의 사기 주장→트럼프 일가, 밤부터 구조 비판, 오늘 관심 식음 — 반등과 겹친 건 원장 사건",
+   "gist": "11/28 00~13시 0.0393→0.0344, 13:30~14:45 0.0158, 코인 OI 39.9억→14.4억(-64%), 17시 펀딩 -0.636%. 계정 롱숏 0.46→1.20(16:15)→1.11, 상위 트레이더 포지션 3.40→0.95. 11/29 09:40 새 저점 0.01487 → 10:55 0.01869(+25.7%) → 11:45 0.01652 → 12:10 0.0179, 반등 중 OI -1.5%, 펀딩 09:00 -0.046%. 업비트 시간당 거래대금 폭락 전 1억~4억 원 → 11/28 14시 197억·11/29 09~11시 100억·146억·90억, 김프 11/28 15시 +13% → +0.3%.",
+   "ts": "2026-11-29 12:32",
+   "author": "claude"
+  },
+  {
+   "src": "1576440625430266088",
+   "kind": "research",
+   "assets": [
+    "WLFI",
+    "USD1",
+    "ETH"
+   ],
+   "narratives": [
+    "wlfi",
+    "stablecoin"
+   ],
+   "title": "WLFI X 흐름 ①~③(11/28): ETH 손절 알림 → 폭락 실황·러그 → USD1 디페그·선 고발·\"돈이 어디로\" 정점",
+   "gist": "① 00~13:30(표본 좋아요 4.4천): EmberCN 10:00·lookonchain 10:50 ETH 10,600·mETH 1,378 매도. ② 13:30~16:00(1.04만): AshCrypto -50% 실황(1,700)·WhaleScan, \"공동창업자 계정 비활성화\"(seeexbt, 근거 약함), 0xTindorr USD1·USDC 인출 권고, thankUcrypto \"숏 강제 종료\"(바이낸스 ADL 첫 증언). ③ 16:00~19:00(3.33만, 정점): WatcherGuru 디페그(8,800)·선 고발(7,600), 선 원문(4,700) — 둘 다 급락·0.94 뒤, lookonchain Jump가 할인 USD1 BitGo 상환(1시간 4,326만), MastrXYZ \"ETH를 자기 대출에서 빼 상환·고문이 만든 Dolomite\"(952), 0xSweep \"트럼프 관련 550억 달러 증발\"(2,700).",
+   "ts": "2026-11-29 12:32",
+   "author": "claude"
+  },
+  {
+   "src": "1576440658045051153",
+   "kind": "research",
+   "assets": [
+    "WLFI",
+    "USD1"
+   ],
+   "narratives": [
+    "wlfi"
+   ],
+   "title": "WLFI X 흐름 ④~⑤: 트럼프 일가·바이낸스 자동청산(WLF 21:37·바이낸스 23:27) → 팀 페이지 삭제·\"예견된 일\"",
+   "gist": "④ 19~24시(2.67만): Kobeissi 21:17(6,200·116만 조회)은 재확산(USD1 이미 0.998대), SimonDixon \"1천억 개·5.5억 모금·창업자 33.5%\"(2,400), WLF 21:37 \"바이낸스가 WLFI 선물 롱·숏 자동청산(ADL), 우리는 무관\"(2,400·113만), 바이낸스 23:27 \"체결 데이터 검토 중\"(36.5만), \"CZ 사면·바이낸스 USD1 87% 보유\"(CryptoReviewing), ALT5 Sigma 15억 달러·70억 개+(USronaldcarter 1,900), Coachjv 홍보 대가 부인. ⑤ 00~05시(1.82만): 0xchainink \"팀 페이지 사라짐\"(2,400) — /team 지금 404·홈 메뉴에 없음, 원래 존재는 아카이브 없어 미확인. MeidasTouch 선-SEC 정치 공방(2,500), WatcherGuru MELANIA·TRUMP·WLFI 하락률(5,600), scottmelker \"4월 50억 개 담보·7,500만 차입·예치자 묶임\"(688·556), ER404i 홍보 인플루언서 24명.",
+   "ts": "2026-11-29 12:32",
+   "author": "claude"
+  },
+  {
+   "src": "1576440708267512000",
+   "kind": "research",
+   "assets": [
+    "WLFI",
+    "USD1"
+   ],
+   "narratives": [
+    "wlfi",
+    "sentiment"
+   ],
+   "title": "WLFI X 흐름 ⑥~⑦: WLF 해명보다 불신 우세 → 오늘 관심 식음, aixbt \"담보 20억 추가\"는 어제 일 · 주제 비중표",
+   "gist": "⑥ 05~09:30(5.9천): WLF 05:09(1,100) < DonAlt 06:18(1,600), scottmelker \"Terra-ble\", Whale Alert 35.8억 이동(93) 주목 못 받음. ⑦ 09:30~(1.9천): WLF 09:58 Kobeissi 인용 \"USD1 1:1 상환\"(562) — USD1 방어, EleanorTerrett(Fox) 4월 담보·USD1 2,460만 인출, molly0xFFF \"자기 토큰으로 자기 스테이블 연 30%\", aixbt 10:25 \"담보 30억→49.9억\"은 원장상 11/28 일(22:10에도 49.9억). 반등 이유 짚은 글 없음. 주제 비중(좋아요 가중·키워드): 00~13시 ETH매도 18, 13~16시 ETH매도 28·정치 16, 16~19시 정치 48·사기 42, 19~24시 정치 69·페그 39(바이낸스 27), 00~05시 정치 62·선 22, 05~09시 정치 51·대출 25, 09~12시 정치 48·페그 44.",
+   "ts": "2026-11-29 12:32",
+   "author": "claude"
+  },
+  {
+   "src": "1576440737191690352",
+   "kind": "research",
+   "assets": [
+    "WLFI"
+   ],
+   "narratives": [
+    "wlfi",
+    "sentiment"
+   ],
+   "title": "WLFI KOL 34계정: 분석형은 거의 침묵, 의견은 DonAlt·KookCapital뿐, 매수·롱 공개 0곳 — 선·에릭 트럼프·cz도 침묵",
+   "gist": "추적 26개: 사실 전달 5곳(AshCrypto·Nebraskangooner·lookonchain·WuBlockchain·ivan_labrie), 의견 2곳(DonAlt 06:18 트럼프 비판 1,600, KookCapital 17:08 \"러그=바닥 신호\"·02:50 USD1 균열=바닥 근처), 나머지 19곳 언급 없음(cz_binance 포함). 관련 계정: 저스틴 선 16:23 한 번 뒤 침묵(방콕 일정 글), 에릭 트럼프 11/26 뒤 글 없음, MastrXYZ 연재(17:24·00:49·04:44 WLFI 파일·06:21), scottmelker 3건, molly0xFFF, ai_9684xtpa(USD1 0.8735 저가 매수 440만 개 소식), zachxbt 없음.",
+   "ts": "2026-11-29 12:32",
+   "author": "claude"
+  },
+  {
+   "src": "1576440785749151775",
+   "kind": "research",
+   "assets": [
+    "WLFI",
+    "USD1",
+    "DOLO"
+   ],
+   "narratives": [
+    "wlfi",
+    "stablecoin"
+   ],
+   "title": "원장: ALT5 쪽 WLFI 35.8억 BitGo 입금 → WLFIcx 27.74억 발행 → 0xdc388af5 담보 26.28억 추가(09:46~10:37), 청산 시작가 0.0121→0.0062",
+   "gist": "08:50 WLFI 35.8억 BitGo WalletSimple(0xbd02, flushForwarderTokens) 입금 → 08:56 27.74억 0x0db3ec15 → 09:23 WLFIcx 27.74억 발행(Safe 0x3ba95e06 2/3, WLF 대출 지갑 서명자와 겹침 없음) → 09:27 0xdc388af5 → 09:46~10:37 Dolomite 담보 27.6억→53.9억. lookonchain 12:20(Arkham): ALT5 Sigma가 BitGo에 35.8억 넣었다 뺌(72.8억 개 0.20달러 매수). → 0xdc388af5는 ALT5 쪽 가능성 큼(판단). 청산 시작가 0.0121→약 0.0062(계약 가격 0.01797 대비 -65%), 빚 USD1 2,834만, 0x44a681dd 약 0.0065. 0x5be9a495·0x44a681dd 서명자 5명 동일(3/5). Dolomite USD1 0, USDC 804만→767만, 이더리움 USD1 7.16억, 청산은 WETH 소액 1건. 0xf8b2c637은 Dolomite 입금 경유 계약(11/28 \"WLF 준비금 지갑\" 표기 정정).",
+   "ts": "2026-11-29 12:32",
+   "author": "claude"
+  },
+  {
+   "src": "1576440816522760314",
+   "kind": "research",
+   "assets": [
+    "WLFI"
+   ],
+   "narratives": [
+    "wlfi"
+   ],
+   "title": "GPT 12:15 대조·판단: X 이야기는 사건→정치→구조로 옮겨 관심 식음, 지금 양봉은 X로 설명 안 됨 — 청산선 0.006대 이동과 시점 겹침 · 정정 3건",
+   "gist": "같은 점: 선 글은 급락·0.94 뒤, Kobeissi 재확산, 09:58은 USD1 방어, 반등 09:58 전 시작·OI -1.5%, KOL 매수 전환 근거 없음. GPT 더함: MastrXYZ 후속(총차입 1.42억→3,100만), 정오 반등 OI +0.4%·공격매수 비중. Claude 더함: 바이낸스 ADL 축, 팀 페이지 확인, 주제 비중, 업비트, 롱숏 비율, ALT5 쪽 담보 추가, aixbt는 어제 일. 볼 것: 0.0188 재돌파, ALT5 공시·해명, 바이낸스 ADL 검토 결과, Dolomite USD1 이용률. 정정: 오전 바이낸스 글 23:27(창 안)이 맞음(21:37은 WLF 글), KOL 14건 글 시각 2031 표기 수정, 0xf8b2c637은 WLF 지갑 아님.",
+   "ts": "2026-11-29 12:32",
    "author": "claude"
   }
  ],
