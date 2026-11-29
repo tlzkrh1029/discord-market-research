@@ -124,6 +124,14 @@ def check(tools_dir, data_dir=None, now=None):
         if len(view) > VIEW_MAX:
             add('참고', 'issues.' + k, f'해석이 {len(view):,}자, {n}항목입니다. 화면은 앞의 2항목만 펼치고 나머지는 접습니다. 오래된 항목은 덜어내도 글 자체는 타임라인에 남습니다.')
 
+    # 3-1. MTF 50선: 기준일이 마지막으로 닫힌 UTC 일봉보다 이르면 다시 계산해야 한다
+    mp = os.path.join(data_dir, 'mtf50.json') if data_dir else None
+    if mp and os.path.exists(mp):
+        mm = J(mp).get('meta') or {}
+        last_closed = (now.astimezone(dt.timezone.utc) - dt.timedelta(days=1)).date().isoformat()
+        if str(mm.get('asof') or '') < last_closed:
+            add('주의', 'data.mtf50', f'MTF 50선이 {mm.get("asof")} 마감 기준입니다(계산 {str(mm.get("built"))[:16]}). {last_closed} 마감이 이미 닫혔으니 다시 계산해 주세요. 화면에 "아직 갱신되지 않았습니다"로 표시됩니다.')
+
     # 4. 덧붙인 기록: 시각 오류, 사안이 없는 종목, 결과가 비어 있는 지난 일정
     ap = os.path.join(tools_dir, 'additions.json')
     if os.path.exists(ap):
