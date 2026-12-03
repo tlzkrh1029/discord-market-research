@@ -5774,6 +5774,89 @@
    "author": "claude",
    "title": "GPT 18:25 대조: WLF 12/2 WLFI 담보 대출 전액 상환(원장 확인, 49.9억 WLFI 회수), 0xdc388af5만 남음(청산 약 0.0061), USD1 큰 예치자 2,440만 인출, XMRBTC 12일봉 0.006595로 12년선 아래 마감",
    "gist": "원장: Dolomite(0x003ca23f)→WLF 대출 지갑 0x5be9a495로 WLFI 49.9억(tx 0xd0a3c50b), 0x44a681dd 계정 빔. 0x5be9a495는 USDC 534만 담보·USD1 빚 375만(GPT 발표 당시 743만). 0xdc388af5 WLFIcx 55.36억·USD1 빚 2,851만 그대로, 청산 시작가 약 0.0061(지금 0.0121). 0xe39ba3f5 USD1 예치 4,070만→1,629만(약 2,440만 인출), 풀 잔고 7.96(GPT). XMRBTC 크라켄 12일봉 12/3 09:00 0.006595 — 11/30 계산 12년선 0.007724 대비 -14.6%, 10/28봉부터 2번 위 뒤 아래(수치만). GPT 더함(미확인): ETF 11/30 -4.24억·12/1 -3.14억·12/2 +1.90억(Farside), ZEC 블록 25→20초 투표 98.5% 찬성(비구속), VVV 언스테이킹 대기 88.8만→12.9만. 다른 숫자: BTC 저점 GPT 55,588 vs 55,533(선물)·55,569(현물). 첫 글 -5.3%→-6.4%(13시 시가) 고침. 판단: WLF 강제 매도 위험 사라졌는데 새 저점, 남은 청산 위험은 0xdc388af5 하나."
+  },
+  {
+   "src": "1578028125487370472",
+   "kind": "research",
+   "assets": [
+    "BTC"
+   ],
+   "narratives": [
+    "sentiment",
+    "btc_floor"
+   ],
+   "title": "KOL 언급(12/2 09시~12/3 21:40): 12:23 9개사 포스트 양자 공동 성명·12:25 Cloudflare CEO \"브리핑 받았다, 큰일\"(2.69만) 뒤 13시부터 BTC 급락, 반박(Adam Back·Samson Mow·머스크)과 Vitalik \"열린 과학으로 공개했어야\"",
+   "gist": "X 프로필 62계정 순회+검색 4종. 12/2 낮은 버핏 별세 추모·58~62k 박스(TedPillows·KillaXBT), CryptoJelleNL \"약 10년 만에 다년 채널 이탈\". 12/3 01:57~06:07 NSA 즉시 PQC 권고: Nic Carter \"Anthropic 격자 돌파 반응을 NSA가 반박하며 PQC 서두르라\", Adam Back \"256비트 EC에 새로운 것 없음, 즉각 위협 아님\"(2,509). 09:23 Vitalik \"열린 과학으로 공개했어야\"(2.2만), CZ 17:31 \"well said\". 12:23 Cloudflare 계정에 Amazon·Anthropic·Apple·Google·MS·OpenAI·Oracle·SpaceX 등 9곳 공동 성명, 12:25 Prince 글(2.69만, 기간 최다), BTC 59,313 → 13시봉부터 하락. 15:21~17:32 머스크 \"Ur btc is safe (for now)\"(CZ 😂 7,062), Samson Mow \"BITCOIN IS FINE\"·\"Cloudflare CEO는 암호학자 아님\". Prince 15:52 \"망하지 않았다, 시간 있다, 훈련 아님\"(1.1만). 이해상충: Anthropic 관련이라 발언만 옮김.",
+   "ts": "2026-12-03 21:40",
+   "author": "claude"
+  },
+  {
+   "src": "1578028152062484521",
+   "kind": "research",
+   "assets": [
+    "BTC"
+   ],
+   "narratives": [
+    "btc_floor"
+   ],
+   "title": "KOL 바닥 콜 8건 채점: Bitmex 15:29 \"BUY NOW\"(57,340)·Ted 17:40 \"55k 쓸기\"·Ted 19:57 \"더 산다\"·Kook 19:10 \"바닥\" 뒤 21:15 저점 50,950까지 -3~-11%, 더 깊다(Hayes·Mizer·Edwards) 소수가 맞음, joao_wedson 21:03 숏 정리",
+   "gist": "발언 시각 가격→21:15 저점 50,950: Bitmex 15:29 57,340 -11.1%, Ted 17:40 56,238 -9.4%, Hayes 18:51 52,759 -3.4%, Mizer 18:56 53,007 -3.9%, van de Poppe 19:00 53,573 -4.9%, Kook 19:10 53,814 -5.3%, Ted 19:57 52,896 -3.7%, joao 21:03 52,489 -2.9%. 바닥·매수: ThinkingBitmex 15:24 \"바닥 왔거나 12~24시간 안\", Ted 21:17 \"All in\", van de Poppe 19:19 \"비트코인 끝 글 폭증=저점 근접\", KillaXBT 17:55 스윙 롱·현물 유지(GPT 찾음). 더 깊다: Hayes 18:51 \"차트 찢어라, 깊이 간다\", Mizer 18:56 \"Bottom is NOT in\", Charles Edwards 18:23 \"50:50 동전 던지기, 업그레이드 전 95% 손실 각오\". Nebraskangooner 14:32 \"드디어 꺾인다\". joao_wedson(1년 넘게 숏) 21:03 숏 정리 시작, 21:16 \"진짜 공포 온다\".",
+   "ts": "2026-12-03 21:40",
+   "author": "claude"
+  },
+  {
+   "src": "1578028184363073547",
+   "kind": "research",
+   "assets": [
+    "BTC"
+   ],
+   "narratives": [
+    "btc_floor",
+    "leverage",
+    "sentiment"
+   ],
+   "title": "KOL 주장 대조: 실현가격 터치(Glassnode·주기영·PositiveCrypto, 약 53.0k), 하락 내내 BTC 코인 OI +14.6%(Ted \"2022 바닥 뒤 최고\"·CredibleCrypto \"현물 매수·무기한 매도\"), OG 매도 공개(BitPaine 50%)·휴면 채굴 지갑 1,100 BTC 이동",
+   "gist": "실현가격 약 53.0k(bitcoin-data 무료판 11/26 지연값 52,993), BTC 18:50대에 그 아래 — Glassnode 20:29 \"평균 보유자 본전, 2023년 3월 뒤 첫 터치\", Ted 18:57 \"모든 바닥은 그 아래, 4년 주기 유효\". 바이낸스 BTC 코인 OI 13시 10.54만→21:35 12.08만(+14.6%), 펀딩 -0.006%; 2022년 뒤 최고는 미확인. kidzevn \"아직 OI 플러시 없음\". 미확인: AshCrypto \"6시간 롱 11.1억 청산\", ai_9684xtpa \"Deribit 50,679(바이낸스보다 1,521 낮음)\". 매도 공개: BitPaine 14:11 50%(1,874), BIP-360 저자 Hunter Beast 일부(생활비), ChandlerCharts 100%. 휴면: lookonchain 1,100 BTC, AshCrypto 2009년분 650 BTC — 매도 여부 미확인. 메타플래닛 2,100 BTC 코인베이스 프라임 입금(평단 96,639). 반대편: Abraxas 1,000 BTC 매수, 7 Siblings ETH 13,130 @1,523.",
+   "ts": "2026-12-03 21:40",
+   "author": "claude"
+  },
+  {
+   "src": "1578028215157530646",
+   "kind": "research",
+   "assets": [
+    "XMR",
+    "ZEC",
+    "ETH",
+    "ALGO",
+    "SOL",
+    "WLFI",
+    "HYPE",
+    "VVV"
+   ],
+   "narratives": [
+    "privacy",
+    "eth",
+    "wlfi"
+   ],
+   "title": "종목별 KOL: XMR 13시 뒤 -15.6%(관심 종목 최대)에 \"ed25519 깨지면 RIP 모네로\", ZEC 드레이크 \"가장 취약\" vs mert 반박·Bonsai 제안, Aave ETH 고래 청산가 1,402, ALGO 포스트 양자로 +27.6%",
+   "gist": "XMR: astridwilde 15:12 \"ed25519·EdDSA 깨고 secp256k1 안 깨는 건? RIP 모네로\"(512), XMR 13시 395.88→334.32(-15.6%), BTC -12.6%, 인과 미확인. 곡선 논쟁: Samson Mow \"모든 타원곡선이 같지 않다\" vs Nic Carter \"secp256k1이 예외라 볼 이유 없음\". ZEC: 드레이크 \"가장 취약\" vs mert \"불안 또는 악의\", Zcash Bonsai(투명 풀 PQ 서명), bitcoinjack \"AI 둠 헤지로 ZEC\", ZEC -12.3%. ETH: EmberCN Aave 182,357 ETH 고래 청산가 1,402(\"$80 남음\"), ETH 저점 21:10 1,478. ALGO: DefiIgnas \"포스트 양자 전환 +15%\", 바이낸스 현물 24시간 +27.6%. SOL 2027-03-31 PQ 메인넷, Hougan \"강하고 명확\". WLFI: lookonchain WLF ETH 1.78만 매도·상환, EmberCN USD1 2,782만 회수는 WLFI 관리자 권한, 뉴스는 OCC 디페그 조사·워런 조사 촉구, Grains_BTC 0.0142 매수→0.0117. HYPE Jelle 보유·Mizer 숏, VVV Voorhees 제품 글뿐, RUNE·SENT·NIGHT 언급 없음.",
+   "ts": "2026-12-03 21:40",
+   "author": "claude"
+  },
+  {
+   "src": "1578028244802863206",
+   "kind": "research",
+   "assets": [
+    "BTC"
+   ],
+   "narratives": [
+    "btc_floor",
+    "leverage"
+   ],
+   "title": "KOL 조사 GPT(21:35) 대조·판단: KillaXBT 17:55 글은 제 순회가 놓침(GPT 찾음), xPark의 WLF 대출과 AIFC 별도 차입 구분은 미확인. 바닥 콜 다수 vs 더 깊다 소수(지금까지 소수가 맞음), 하락 내내 숏 누적",
+   "gist": "같은 점: Ted 매수, joao 숏 축소(롱 전환 아님), Adam Back \"즉각 위협 아님\", 650 BTC 이동만으로 매도 판단 불가, Axel 무기한 OI 38.3만 BTC. GPT 더한 것(확인): KillaXBT 17:55(727), Nic Carter 02:51·Matt Hougan 03:01. GPT 더한 것(미확인): xPark(Molly White 인용) WLF 상환 대출 vs AIFC(옛 ALT5) 별도 차입, Dami-Defi 장부 상계≠인출 가능, David Gokhshtein NIGHT 글 유료 파트너십 표시. 판단: 다수 FUD=바닥 매수·보유, 소수 더 깊다가 지금까지 맞음(수치만). 하락 내내 OI 증가 관찰은 데이터와 맞음, 숏 되감기·추가 하락 둘 다 레버리지(해석). 양자: \"지금 깨졌다\" 원문 증거 없음, 쟁점은 언제·어느 곡선. 기간 내 글 없음 9계정, @ansem 제외.",
+   "ts": "2026-12-03 21:40",
+   "author": "claude"
   }
  ],
  "levels": [
