@@ -6424,6 +6424,83 @@
    "gist": "STRK +136·CKB +98·QANX +63·ALGO +50·QTC +38·FHE +15·ZEC +12·NEAR -9·NAORIS -14·TAO -16·INJ -18, BTC -24. 7개 상승·9개 시장 이김. NEAR는 덜 빠진 것 — \"시장 이기고 플러스\"로 바꾸면 ZEC 하나라 미충족(Claude 권고). 7일 재판정 12/10 16:00, 14일 12/17 16:00. STRK 기능 칸 \"가동 일부(증명)\"로 고침(논문 21쪽).",
    "ts": "2026-12-06 16:06",
    "author": "claude"
+  },
+  {
+   "src": "1579117971861807245",
+   "kind": "research",
+   "assets": [
+    "BTC",
+    "ETH",
+    "SOL",
+    "HYPE",
+    "XMR"
+   ],
+   "narratives": [
+    "btc_floor",
+    "leverage",
+    "sentiment"
+   ],
+   "title": "크립토 팔로업(12/6 21:51): BTC 12/5 22시 40,797 새 저점 뒤 24시간 +13.5%로 47.2k — 21:28~21:35 7분 45.4k→46.7k는 OI -1.9% 숏 정리. 국면 하루치는 A 모양, 1주·1개월로는 E 유지",
+   "gist": "경로: 22시 40,797 → 23시 43.9k → 낮 43~44k → 19시 45k → 21:28 급등 → 21:42 47,289(선물, 저점 +15.9%). OI(코인) 21:25 11.73만 → 21:35 11.51만, 21:31 1분 거래대금 선물 4.06억·현물 0.28억. 코인베이스 프리미엄(USDT 보정) 약 0%, 김프 -0.02%. 계정 롱숏 3.07→2.67, 상위 트레이더 2.10→2.06, 펀딩 +0.001%, 24시간 OI -0.5%. ETH +12.8%(1,445), SOL +14.6%, HYPE +13.5%, XMR +19.6%, 유동 선물 110개 중앙값 +8.3%. 공포탐욕 8. 국면(TV 익명 1시간봉 21시): ΣSTABLE.D 15.71→14.17, BTC.D 54.06→55.51, OTHERS.D 9.03→8.99 — 하루치는 A, 판정(1주 +2.3%p·1개월 +4.4%p, BTC 1개월 -38%)은 E 유지(임시 기준).",
+   "ts": "2026-12-06 21:51",
+   "author": "claude"
+  },
+  {
+   "src": "1579118022616948767",
+   "kind": "research",
+   "assets": [
+    "BTC",
+    "ETH"
+   ],
+   "narratives": [
+    "btc_floor",
+    "sentiment",
+    "eth"
+   ],
+   "title": "주목선·뉴스: ① BTC 3일봉(12/3~5) 43,023으로 사선(약 54.55k) -21.1% 마감 — 2024-10 돌파 뒤 첫 종가 이탈. ② ETH 10년선 1,608 대비 -9.9%(12/7 09:00 마감). OpenAI·Anthropic 성명(이해상충), PQSB, Fisch \"99.6%를 64일에\" 7분 뒤 급등",
+   "gist": "OpenAI·Anthropic 공동 성명(12/6 02시대 KST): 약점은 수학에 원래 있던 것, NIST PQ 표준 영향 없음, 즉각 위협 아님, 자체 전환 2027 상반기(The Block, Anthropic 관련 이해상충 — 보도만). PQSB: 예일 Fisch·NYU Bünz(Espresso) 해시 기반 일회용 서명으로 규칙 변경 없이 메인넷 거래(서명 17~20초, 수수료 약 2달러), X 첫 언급 12/5 23:17. 21:21 Fisch \"BTC 가치 99.6%를 64일에\"(AshCrypto, 원문 미확인) 7분 뒤 급등(인과 미확인). 머스크 17:02 \"BTC 매우 안전\"에 \"True\". 바이낸스 콜드월렛 새 주소 이동·1천만 달러, River 32,231 BTC, OKX 1천만+.",
+   "ts": "2026-12-06 21:51",
+   "author": "claude"
+  },
+  {
+   "src": "1579118070625079437",
+   "kind": "research",
+   "assets": [
+    "STRK",
+    "CKB",
+    "ALGO",
+    "INJ",
+    "NEAR",
+    "TAO",
+    "ZEC",
+    "WLFI",
+    "XMR"
+   ],
+   "narratives": [
+    "sentiment",
+    "wlfi",
+    "privacy"
+   ],
+   "title": "잠든 코인·양자 테마: 2009~10 채굴 보상 9,450 BTC 새 주소(거래소 입금 없음), 모네로 PQ 로드맵. STRK +67%·CKB +41%·ALGO +20%(24시간) — 고점 대비 CKB -30%·STRK -12%, 16시 뒤 6시간은 INJ만 BTC 앞섬. WLFI 0xdc388af5 청산선 0.00768 바로 아래 미청산",
+   "gist": "9,450 BTC(189개 보상, 2009-12~2010-06) 새 주소(멀티시그 가능), Galaxy Thorn \"사토시 패턴 아님\"(The Block), 휴면 ETH 7지갑 456,452개 새 지갑(Lookonchain). 모네로 완전 PQ 로드맵(tevador, 일정 없음), 리플 CEO \"2028 늦다\", 코인베이스 코드 레드(Decrypt). 스탠다드차타드 전망 하향·공개키 노출 약 200만 BTC(CoinDesk), 기요사키 100% 매도, Kraken OCC 조건부 승인, MEXC 송금 금지 연기, 이란 리알 출금 제한. 24시간 선물: STRK +67%(거래대금 11억), CKB +41%(펀딩 -0.63%·OI +61%), ALGO +20%, INJ +19%, NEAR +17%, TAO +14%, ZEC +12%. 16시 뒤 BTC +7.6% vs ALGO -1.5%·CKB -5.5%·STRK +7.8%·INJ +11.2%(GPT 지적과 같음). 다른 상위 AVAAI·POWER·PEPE·ZK·ARB·APT, 하위 UAI·EVAA. WLFI 0.0076, 펀딩 -0.155%·OI +9.7%, Dolomite 0xdc388af5 빚 2,550만·청산 시작가 약 0.00768(-1.6%) 미청산.",
+   "ts": "2026-12-06 21:51",
+   "author": "claude"
+  },
+  {
+   "src": "1579118124836462803",
+   "kind": "research",
+   "assets": [
+    "BTC"
+   ],
+   "narratives": [
+    "sentiment",
+    "btc_floor",
+    "leverage"
+   ],
+   "title": "KOL·GPT 21:44 대조·판단: 바닥론·롱 전환 늘고(Bitmex·Mizer·joao·주기영) 신중론도(Killa·Credible·Ansem). 반등은 숏 정리 주도, 현물 웃돈 없음. 다음: 12/7 09시 ETH 10일봉, 미국 12/7 ETF, OI 재증가, 12/10 FOMC",
+   "gist": "KOL(28계정): Bitmex \"바닥 나왔다\"·\"기요사키 매도는 바닥 신호\", rektcapital \"항복\", Melker \"더 사라\", Pompliano \"AI 위험 과장\", 주기영 \"사이클 바닥 분위기\", Mizer 롱(평단 44.8k), joao 1년여 만의 롱, Killa \"반등 짧고 몇 주 횡보\", Credible \"OI 높아 스퀴즈 위험·60k 위에서 숏이 땀\", Ansem \"서둘러 살 필요 없다\"·\"Starknet 매수세\", glassnode \"425일 최장 약세장\"·\"2022보다 심함\", Lookonchain BitGo 3,500 BTC 출금·채굴 지갑 216개 10,800 BTC, Ted 머스크·PQSB, CZ \"AI로 더 나은 암호\", Nic Carter Adam Back 차단 해제. GPT 21:44 같음: 반등·47.2k·저녁 INJ만 BTC 이김·모네로·NIST 표준 영향 없음. GPT 더한 것: 미국 12/7 ETF 순유출 축소 여부(동의). 판단: 공포탐욕 8·최대 실현손실 뒤 숏 정리 반등, 현물 웃돈 흔적 약함(프리미엄·김프 0%). 양자 뉴스는 깨졌다→대응 가능, 코인 이동은 대응이자 공포.",
+   "ts": "2026-12-06 21:51",
+   "author": "claude"
   }
  ],
  "levels": [
