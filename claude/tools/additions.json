@@ -6688,6 +6688,59 @@
    "gist": "GPT: 분모는 TradingView 상위 125개, 7일 DAI -3.0%·USDS +27.4%·스테이블 전체 -0.63%(DefiLlama), 0.27% 위 마감+합산 점유율 상승+스테이블 제외 시총 반등 실패면 위험회피 재강화(GPT 기준). Claude: DAI+USDS 한 주 68.2억→76.1억, 한 달 94.6억→76.1억. 판단은 사용자 몫.",
    "ts": "2026-12-07 22:39",
    "author": "claude"
+  },
+  {
+   "src": "1579704067314159750",
+   "kind": "followup",
+   "assets": [
+    "BTC"
+   ],
+   "narratives": [
+    "sentiment",
+    "etf"
+   ],
+   "title": "양자 팔로업 ①: 비트코인 개발자 10명 암호 업그레이드 설계 공개(12/8 07:53) — secp256k1 제외, SHRINCS·P-521 갈래, \"secp256k1 신뢰가 약해지는 중\" · 기관 9곳 지원",
+   "gist": "Delving Bitcoin(Antoine Poinsot 게시, Wuille·Cory Fields·Murch·fanquake 등 10명): 새 출력 유형(P2MR식 스크립트 트리), PQC 갈래 SHRINCS 단독 또는 SHRINCS+P-521, ECC 갈래 P-521 단독(나중에 소프트포크로 끌 수 있게), secp256k1 제외(근거로 Anthropic 성명 링크 — 이해상충), 기존 출력·취약 코인 동결은 입장 없음, 서명 최대 5,777바이트, 날짜 없이 1월 말 BIP 초안. 반론 jamesob(secp256k1 빠진 게 놀랍다)·RobinLinus(깨졌다는 증거부터)·cmd(과설계). 컨소시엄 9곳 00:08 1월 말 초안에 자금·검토·테스트·엔지니어(7월 1,500만 달러 약정 안), 코인베이스 05:07 Localhost Research 100만 달러, Armstrong \"필요해지기 전에 준비\". ETF 12/7(미국 월) 일부: FBTC +3.4억·IBIT 빈칸, ETH -0.2억(Farside 12:35).",
+   "ts": "2026-12-08 12:39",
+   "author": "claude"
+  },
+  {
+   "src": "1579704108212813827",
+   "kind": "research",
+   "assets": [
+    "ETH",
+    "LINK",
+    "XRP",
+    "ZEC",
+    "SOL"
+   ],
+   "narratives": [
+    "sentiment",
+    "eth",
+    "privacy"
+   ],
+   "title": "양자 팔로업 ②: 토네이도 캐시 BN254 경고 뒤 순유출 3.48만 ETH(이벤트 로그 직접 집계), 출금 속도 평소 14배 → 밤사이 둔화 → 12/8 10시 뒤 재가속 · NYT 보도 · 다른 체인",
+   "gist": "ETH 풀 4개 Withdrawal·Deposit 로그(flashbots RPC): EF 경고(12/6 23:12) 뒤 37시간 출금 38,477·입금 3,693 ETH, 잔고 277,062. 경고 전 32시간 출금 시간당 92 → 첫 22시간 1,277 → 12/8 01~10시 228 → 10시 뒤 1,565 ETH. L2: ZKsync 해시 기반 두 번째 증명(연말), Base·Linea·ZKsync \"위조 증명 하나로 못 뚫음\", Aztec TEE 이중 잠금(비탈릭 지지), Railgun 7일 안 업그레이드 가능. pq-devnet-2(65,536 검증자·182 노드·leanXMSS) 12/8 목표, 가동 확인 못 함. NYT(12/7 미국, 2차 인용·이해상충): Anthropic 10월 발견·OpenAI 11월 재현, 양자컴퓨터 불필요, 곡선 미공개. P-521은 NSA 12/2 권고 점검 대상에서 빠진 두 곡선 중 하나(HackerNoon 해석), secp256k1 지목 기관 없음. 체인링크 09:12 PQ 적용 중, Xaman Dilithium 송금(시험), Squads Altitude, Zcash 투명 풀 PQ 다음 주 메인넷(주장), PQSB 228건 대부분 시험.",
+   "ts": "2026-12-08 12:40",
+   "author": "claude"
+  },
+  {
+   "src": "1579704148679598114",
+   "kind": "followup",
+   "assets": [
+    "STRK",
+    "CKB",
+    "ALGO",
+    "NEAR",
+    "BTC"
+   ],
+   "narratives": [
+    "sentiment"
+   ],
+   "title": "양자 팔로업 ③: 종목군 11개 중간 점검(12/3 16:00 → 12/8 12:00) 중앙값 +3.9%지만 1위(STRK +136%) 빼면 -1.5% — 72시간 +13.3%에서 마이너스로, 테마는 대장 몇 개로 좁아짐 · X 상위는 연예인 글",
+   "gist": "시장 중앙값 -11.5%(192개)·BTC -17.8%, 상승 6/11·시장 이김 9/11, STRK +135.5·CKB +107.4·QANX +62.3·ALGO +39.1·FHE +23.2·ZEC +3.9·NEAR -6.9·QTC -10.5·INJ -11.2·NAORIS -12.6·TAO -12.8. 밤사이(선물 21시 대비) BTC -1.5%(46.9k), STRK +6.3, XMR +3.5, NEAR +3.0, ALGO -5.0, CKB -5.5. X 좋아요 200+ 278개: Lil Pump·Soulja Boy 농담 상위, Phantom \"연예인 PQ 글\", 컨소시엄 3.2천·Armstrong 2.8천. GPT 12:24 대조: 개발 자금이지 매수 아님·STRK·CKB 반등·ALGO 하락 같음, ALGO 피난처 약화는 방향 동의하되 BTC도 새 출력으로 옮겨야 하고 기존 코인 미결(해석). 다음: 12/7 IBIT, pq-devnet-2, 토네이도 재가속, 12/10 16:00 7일 재판정, 12/10 하원 청문회(보도).",
+   "ts": "2026-12-08 12:40",
+   "author": "claude"
   }
  ],
  "levels": [
