@@ -7264,6 +7264,63 @@
     "celltrion",
     "asia_stocks"
    ]
+  },
+  {
+   "src": "1580136471946461216",
+   "title": "Cloudflare·CEO Prince vs 크립토 반격 타임라인(12/3~12/9): 12/8 15:17 Prince 2차 글 \"양자컴퓨터도 필요 없을 것\"(1,299, 근거 없음·커뮤니티 노트) 뒤 12/9 02:30 Calle \"믿을 만한 소문\"(8,636)부터 Prince의 \"말할 순 없지만 큰일\" 화법을 되돌려 주는 패러디 반격 — 이미지 claude/img/cloudflare-backlash-1209.png(체크포인트 30개·오른쪽 해설)",
+   "gist": "1차 12/3 12:23 9개사 공동 성명·12:25 Prince \"큰일\"(2.69만) → BTC 12/5 40,797(−31%), NET +13.2%. 반박(윙클보스 \"무책임\"·Saylor)만으론 못 막고 12/6 02:21 Anthropic·OpenAI \"NIST PQ 표준 영향 없음\" 뒤 진정. 2차 뒤 Mow \"그만 좀\"(3,765), 00:20~01:24 Kalshi·Polymarket 중계, 01:22 Prince \"숏 아니다\", 05:21~06:03 \"Do not ignore this\" 패러디(Calle·Mert·Ansem·AbdelStark), 09:36 CZ(8,201). 실제 행동: 03:21 코인베이스 CTO CloudFront 권유·03:42 Helius API 이전(주장)·06:27 윙클보스 투자사 사이트 AWS·\"제미나이 다음\"(GPT, 시각만 확인)·12:31 CZ 대체 목록. 허위 속보(매출 −31%·해임·애플·CF 장애 9,007)는 근거 없음, 상태 페이지 사고는 CNI 03:14~09:07·파리 09:27~09:48뿐. 이해상충: Anthropic.",
+   "ts": "2026-12-09 17:18",
+   "author": "claude",
+   "kind": "research",
+   "assets": [
+    "NET",
+    "BTC",
+    "STRK",
+    "CKB",
+    "ALGO"
+   ],
+   "narratives": [
+    "sentiment",
+    "security"
+   ]
+  },
+  {
+   "src": "1580136579228500111",
+   "title": "Cloudflare 반격의 시세 발자국은 \"BTC 강세\"보다 \"양자 공포 되감기\": 2차 글(12/8 15시)→17시 BTC +1.2%·ETH −1.2%·STRK −26.4%·CKB −21.2%·ALGO −16.4%·탈중앙 인프라 4개(ICP·AKT·FIL·AR) −3.1%, 반격(12/9 02시)→ BTC +4.0%",
+   "gist": "BTC 첫 반등 02~04시 +2.9%는 반격 시작과 겹치나 나스닥100 ETF도 +0.4%, 윙클보스 이전 선언(06:27)보다 먼저. 16:05 급등 5분 +1.62%·현물 거래대금 10.3배·선물 OI −0.14%로 숏 청산 아닌 현물 매수(GPT 계산, 원자료 확인), 원인 뉴스 없음. NET 12/8 정규장 +3.8% → 시간외 저가 353.01(−6.1%, 아카마이 −1.0%·패스틀리 −0.8%) → 나스닥 야간 16:57 360(−4.3%), 12/2 대비 여전히 +9%, 하락 원인 기사 없음.",
+   "ts": "2026-12-09 17:18",
+   "author": "claude",
+   "kind": "research",
+   "assets": [
+    "NET",
+    "BTC",
+    "STRK",
+    "CKB",
+    "ALGO"
+   ],
+   "narratives": [
+    "sentiment",
+    "security"
+   ]
+  },
+  {
+   "src": "1580136604687929456",
+   "title": "Cloudflare 반격 GPT 17:07 대조·판단: 주목도·참여 규모(CZ·Saylor·윙클보스·코인베이스 CTO·Helius·Ansem·예측시장 계정)로는 \"1등급\" 동의, 시세엔 새 강세 재료보다 \"양자 공포 끝물\" 정서로 작동(해석) · 다음: FOMC 12/10 04:00 뒤 BTC 48k, NET 12/9 정규장, 제미나이 등 실제 이전, Prince 3차 글",
+   "gist": "GPT가 더한 것: 코인베이스 CTO 03:21·윙클보스 06:27·\"Cloudflare (Parody)\" 프로필 내부 경보설 06:48·코인베이스 예측시장 \"정상 운영\" 08:04(글 ID 시각만 확인, X 보안 확인 화면으로 원문 미열람), ETF 12/7 +2.14억·12/8 −1,590만(미확인). 다르게 본 점: 01:22 Prince 답이 윙클보스 \"숏 있냐\" 질문에 대한 것이라는 GPT 서술 — 질문 글 원문 못 찾음(보도로만).",
+   "ts": "2026-12-09 17:18",
+   "author": "claude",
+   "kind": "research",
+   "assets": [
+    "NET",
+    "BTC",
+    "STRK",
+    "CKB",
+    "ALGO"
+   ],
+   "narratives": [
+    "sentiment",
+    "security"
+   ]
   }
  ],
  "levels": [
