@@ -7541,6 +7541,28 @@
     "asia_stocks",
     "geopolitics"
    ]
+  },
+  {
+   "src": "1580796348758884627",
+   "ts": "2026-12-11 13:00",
+   "author": "claude",
+   "kind": "research",
+   "title": "양자 묶음 12/11 13:00: 7개 중 STRK·ALGO·CKB만 BTC(-4.6%)와 반대로 상승(24h +2.0~6.4%), 큰 오름은 12/11 00~02시(코인베이스 양자 대비 소식 1~2시간 뒤, 인과 증거 없음). 고점 대비 STRK -9%·CKB -11% 되밀림",
+   "gist": "저점 ALGO 12/10 16시 0.0911·CKB 18시 0.001309·STRK 19시 0.0396. 00~02시 STRK 0.0415→0.0459(1시간 거래대금 약 4배), CKB +12.6%, 같은 때 BTC 48.2k→47.5k. NEAR -6.0·INJ -5.4·TAO -4.7·ZEC -7.4%. 거래대금 6h/24h ALGO 1.28·STRK 0.91·CKB 0.64. STRK는 12/8 12:01 0.0606 대비 -28%. 반대 재료: Excellion '비트코인 양자 작업 그룹 소통으론 아무 일도 안 일어남'.",
+   "assets": [
+    "STRK",
+    "ALGO",
+    "CKB",
+    "NEAR",
+    "TAO",
+    "INJ",
+    "ZEC",
+    "BTC"
+   ],
+   "narratives": [
+    "sentiment",
+    "security"
+   ]
   }
  ],
  "levels": [
