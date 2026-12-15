@@ -12,6 +12,7 @@ python3 claude/tools/lint.py --now '2026-11-28 18:00'   기준 시각을 바꿔�
 보고 등급
   오류: 화면에 빈 줄이 생기거나 깨지는 형식 문제. 바로 고친다.
   주의: 맨 위 고정 칸의 문장이 낡았다. 이번 리서치에 맞춰 다시 쓰거나, 그대로 둘 이유를 확인한다.
+  (줄바꿈 규칙 위반 중 괄호 안 줄바꿈과 줄 끝 화살표는 '오류', 한 줄로 이어진 여러 문장은 '참고'로 알린다)
   참고: 정리하면 좋은 것(새 사안 후보, 너무 길어진 해석, 결과가 비어 있는 지난 일정).
 """
 import json, os, re, sys, datetime as dt
@@ -88,8 +89,8 @@ def check(tools_dir, data_dir=None, now=None):
     for f in ('headline', 'points', 'unverified'):
         if not nb.get(f):
             add('오류', 'now', f"'지금' 문장에 {f}가 비어 있습니다.")
-    if len(nb.get('headline') or '') > 110:
-        add('참고', 'now', f"'지금' 머리 문장이 {len(nb['headline'])}자입니다. 110자를 넘으면 화면에서 작은 글씨로 내려갑니다. 한 문장으로 줄이고 숫자는 아래 항목으로 옮기는 것을 권합니다.")
+    if len(nb.get('headline') or '') > 110 and '\n' not in nb.get('headline'):
+        add('참고', 'now', f"'지금' 머리 문장이 {len(nb['headline'])}자인데 줄바꿈이 없습니다. 문장을 줄이지 말고, 답하는 질문이 바뀌는 곳에 줄바꿈을 넣어 주세요(tools/WRITING.md).")
 
     # 2. 조건 형식: {t, s, n} 꼴이어야 한다. 글자만 적으면 화면이 상태를 알 수 없다
     major = []
@@ -131,6 +132,54 @@ def check(tools_dir, data_dir=None, now=None):
         last_closed = (now.astimezone(dt.timezone.utc) - dt.timedelta(days=1)).date().isoformat()
         if str(mm.get('asof') or '') < last_closed:
             add('주의', 'data.mtf50', f'MTF 50선이 {mm.get("asof")} 마감 기준입니다(계산 {str(mm.get("built"))[:16]}). {last_closed} 마감이 이미 닫혔으니 다시 계산해 주세요. 화면에 "아직 갱신되지 않았습니다"로 표시됩니다.')
+
+    # 3-2. 줄바꿈 규칙(tools/WRITING.md): 괄호·따옴표 안에서 끊지 않고, 화살표는 줄 끝이 아니라 줄 머리에 둔다
+    def hand_texts():
+        nb = C.get('now') or {}
+        yield 'now.headline', nb.get('headline') or ''
+        for j, x in enumerate(nb.get('points') or []): yield f'now.points[{j}]', (x or {}).get('t') or ''
+        for j, x in enumerate(nb.get('unverified') or []): yield f'now.unverified[{j}]', x or ''
+        th = C.get('thesis') or {}
+        yield 'thesis.idea', th.get('idea') or ''
+        for j, x in enumerate(th.get('against') or []): yield f'thesis.against[{j}]', x or ''
+        for k, b in (C.get('focus') or {}).items():
+            if not isinstance(b, dict): continue
+            for f in ('def', 'note'): yield f'focus.{k}.{f}', b.get(f) or ''
+            for j, x in enumerate(b.get('notes') or []): yield f'focus.{k}.notes[{j}]', x or ''
+            for j, x in enumerate(b.get('obs') or []): yield f'focus.{k}.obs[{j}]', (x or {}).get('t') or ''
+        for where, blk in [('thesis', th)] + [('issues.' + k, v) for k, v in (C.get('issues') or {}).items()]:
+            for j, seg in enumerate((blk.get('view') or '').split(' / ')): yield f'{where}.view[{j}]', seg
+            for j, c in enumerate(blk.get('cond') or []):
+                if isinstance(c, dict):
+                    yield f'{where}.cond[{j}].t', c.get('t') or ''
+                    for m, seg in enumerate(str(c.get('n') or '').split(' / ')): yield f'{where}.cond[{j}].n', seg
+    def depth_at_breaks(t):
+        bad = []; depth = 0; q1 = q2 = False
+        for ch in t:
+            if ch in '([（［': depth += 1
+            elif ch in ')]）］': depth = max(0, depth - 1)
+            elif ch == '“': q2 = True
+            elif ch == '”': q2 = False
+            elif ch == '"': q2 = not q2
+            elif ch == '‘': q1 = True
+            elif ch == '’': q1 = False
+            elif ch == "'": q1 = not q1
+            elif ch == '\n' and (depth or q1 or q2): bad.append(True)
+        return bool(bad)
+    long_one = []
+    for where, t in hand_texts():
+        if not t: continue
+        if depth_at_breaks(t):
+            add('오류', where, f'괄호나 따옴표 안에서 줄을 바꿨습니다. 괄호와 따옴표 안에서는 끊지 않습니다: {t[:50]}')
+        for line in t.split('\n'):
+            if line.rstrip().endswith('→'):
+                add('오류', where, f'화살표가 줄 끝에 있습니다. 화살표는 다음 줄 머리에 둡니다: …{line[-40:]}')
+            if line != line.strip():
+                add('참고', where, f'줄 앞뒤에 빈칸이 있습니다: "{line[:30]}…"')
+        if '\n' not in t and len(re.findall(r'[.。]\s+(?=\S)', t)) >= 2:
+            long_one.append(where)
+    if long_one:
+        add('참고', 'curated(줄바꿈)', f'세 문장 이상이 한 줄로 이어진 손 문장 {len(long_one)}개: {", ".join(long_one[:6])}{" …" if len(long_one) > 6 else ""}. 문장마다 답하는 질문이 같으면 그대로 두고, 질문이 바뀌는 곳이 있으면 "\\n"을 넣어 주세요(tools/WRITING.md).')
 
     # 4. 덧붙인 기록: 시각 오류, 사안이 없는 종목, 결과가 비어 있는 지난 일정
     ap = os.path.join(tools_dir, 'additions.json')

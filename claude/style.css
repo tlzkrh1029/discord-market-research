@@ -349,3 +349,9 @@ details.fold[open]>summary{margin-bottom:8px}
 /* MTF 50선 갱신 시각 (11/29) */
 .mtfage{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:0 0 10px;font-size:13px;color:var(--ink-2)}
 .mtfage b{color:var(--ink)}
+
+/* 줄바꿈 규칙(12/15): 나눈 줄은 한 줄씩 세우고 사이를 조금 띄운다. 화살표 줄은 내어쓰기로, 화면 폭 때문에 접힌 줄과 구별한다 */
+.ln{display:block}
+.ln+.ln{margin-top:.22em}
+.ln.ar{padding-left:1.25em;text-indent:-1.25em}
+.ev .eg{margin-top:2px}
