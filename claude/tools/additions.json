@@ -7652,6 +7652,45 @@
     "leverage",
     "etf"
    ]
+  },
+  {
+   "src": "1582255408784089200",
+   "ts": "2026-12-15 13:45",
+   "author": "claude",
+   "kind": "kol",
+   "title": "KOL 12/14 낮~12/15 오전: Kobeissi '황, 트럼프·시진핑 만찬 불참 보도 뒤 S&P -1.2%'(06:05) → 07:35~39 'BTC 46k 붕괴·롱 1.4억 청산' 글. 양자(솔라나 시험망·Samson Mow '자물쇠 교체는 일상'), Ansem 'killing zcash', 바닥론(joao_wedson 강세 전환·크리스마스 바닥)",
+   "gist": "X 주목 계정 24개 묶음 2번 271건(12/14 06시~·12/15 03시~, 주말·셋째 묶음은 못 봄). 최다 좋아요 WatcherGuru '미국 주택 침체'(블룸버그 인용). 황 만찬 보도 뒤 나스닥 +1.40%→-1.17% 저점 마감(06:00)이지만 BTC 07시 하락 땐 나스닥100 선물 평평 — 보도가 BTC를 끌어내렸다고 단정 못 함. 청산액·공포탐욕 5는 작성자 주장.",
+   "assets": [
+    "BTC",
+    "ZEC",
+    "SOL"
+   ],
+   "narratives": [
+    "sentiment",
+    "security",
+    "privacy"
+   ]
+  },
+  {
+   "src": "1582257177152983062",
+   "ts": "2026-12-15 13:45",
+   "author": "claude",
+   "kind": "kol",
+   "title": "KOL 주말(GPT 13:42 보충, 원문 대조): 헤이즈 12/12 06:07 '방향성 위험 두 배' UNI·HYPE·ENA·ZEC → 지금 ENA +5.6·HYPE +2.4·UNI +1.6, ZEC -9.9%(BTC -3.9%). 세일러 '타원곡선 암호 안전', 스트래티지 BTC 500개·STRC 3.07억 재매입, 코웬 '사토시 코인 동결은 BTC 매력 훼손'",
+   "gist": "joao_wedson: 거래소 순유출 상당 부분 바이낸스 내부 이전(12/13), ZEC 추가 하락 가능(12/15 06:51), 5.2만 근처(08:21). Jelle 6만 회복 전엔 서두르지 않음. 헤이즈 08:13 'ZEC 물타기할까', 서브스택 'BTC 6만~7만이면 ZEC 2천~3천'. Nebraskangooner 9주 만의 주간 상승분 월요일에 반납. Ansem STRK 7일 0.06064→0.03900(-35.7%). 12/22 같은 창 채점 예정.",
+   "assets": [
+    "BTC",
+    "ZEC",
+    "ENA",
+    "HYPE",
+    "UNI",
+    "STRK"
+   ],
+   "narratives": [
+    "sentiment",
+    "security",
+    "treasury"
+   ]
   }
  ],
  "levels": [
