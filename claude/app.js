@@ -21,6 +21,44 @@ const n0 = v => Math.round(v).toLocaleString('en-US');
 const g = x => `<span class="g ${esc(x)}">${esc(x)}</span>`;
 const srcs = a => (a || []).length ? `<span class="src" title="Discord 메시지 ID(근거)">근거 ${a.map(esc).join(' · ')}</span>` : '';
 
+/* ---- 줄바꿈 규칙(claude/tools/WRITING.md, 12/15 사용자와 정함) ----
+   한 줄에는 한 질문에 대한 답. "\n"은 쓴 사람이 넣은 줄바꿈이고, 띄어 쓴 단계 화살표(" → ")는 화면이 줄 머리로 옮긴다.
+   괄호·따옴표 안의 화살표와, 오른쪽이 숫자 값인 화살표(값의 변화: "4.34 → 3.17")는 끊지 않는다. */
+const AR_DATE = /^(?:\d{4}-\d{2}(?:-\d{2})?|\d{1,2}\/\d{1,2}(?:~(?:\d{1,2}\/)?\d{1,2})?|\d{1,2}:\d{2}(?:~\d{1,2}:\d{2})?|\d{1,2}시)(?=[\s(,.·)~]|$)/;
+const AR_VAL = /^(?:약\s)?[-+−]?[$₩]?\d[\d,]*(?:\.\d+)?(?:%p|%|k|K|M|B|x|배|억|만|조|개|bp|원|달러|bps)?(?=[\s(,.·)\/]|$)/;
+const AR_UNIT = /^\s(?:개|주|명|건|번|배|원)(?=[\s(,.·)]|$)/;
+function arStep(s, i) {
+  const right = s.slice(i + 3), lt = s.slice(0, i).split(' ').pop();
+  if (AR_DATE.test(right)) return !(/^[-+]?\d+$/.test(lt) && /^\d\/\d(?!\d)/.test(right));  // '0 → 2/4'의 2/4는 날짜가 아니라 분수
+  const m = right.match(AR_VAL);
+  if (m) { const rest = right.slice(m[0].length); return /^\s[가-힣A-Za-z]/.test(rest) && !AR_UNIT.test(rest); }  // 값 뒤에 새 절이 이어지면 단계
+  return true;
+}
+function splitLines(text) {
+  const out = [];
+  for (const para of String(text ?? '').split('\n')) {
+    let depth = 0, q1 = false, q2 = false, last = 0;
+    for (let i = 0; i < para.length; i++) {
+      const ch = para[i];
+      if ('([（［'.includes(ch)) depth++;
+      else if (')]）］'.includes(ch)) depth = Math.max(0, depth - 1);
+      else if (ch === '“') q2 = true; else if (ch === '”') q2 = false; else if (ch === '"') q2 = !q2;
+      else if (ch === '‘') q1 = true; else if (ch === '’') q1 = false; else if (ch === "'") q1 = !q1;
+      if (ch === ' ' && para.startsWith(' → ', i) && !depth && !q1 && !q2 && arStep(para, i)) { out.push(para.slice(last, i)); last = i + 1; }
+    }
+    out.push(para.slice(last));
+  }
+  return out.filter((x, k) => k === 0 || x.trim());
+}
+// 문장을 줄 단위로 그린다. pre는 첫 줄 앞에 붙일 HTML(등급 표시 등). 한 줄뿐이면 예전처럼 글자만 낸다
+function lns(text, pre = '') {
+  const ls = splitLines(text);
+  if (ls.length <= 1) return pre + esc(ls[0] ?? '');
+  return ls.map((l, k) => `<span class="ln${l.startsWith('→ ') ? ' ar' : ''}">${k === 0 ? pre : ''}${esc(l)}</span>`).join('');
+}
+// 좁은 목록 안의 제목은 줄만 바꾼다
+const lnsInline = text => splitLines(text).map(esc).join('<br>');
+
 /* ---- 신선도: 손으로 쓴 문장이 실제로 언제 쓰였는지는 근거 Discord 메시지 ID(스노플레이크)에서 꺼낸다 ---- */
 const HOUR = 36e5;
 // ID 앞쪽 42비트가 2015-01-01부터의 밀리초다. 2^22로 나누면 되고, 숫자로 바꿀 때 생기는 오차(±256)는 1밀리초에 못 미친다
@@ -164,14 +202,14 @@ function fCard(no, f, C, unit, opt) {
   const [k, lab, why] = fState(f), tst = f.tests.map(x => `${md(x.d)} 저가 ${pct(x.dl)} · 종가 ${pct(x.dc)}`).join(' / ');
   const held = f.prev.pct >= 0;  // 수성 = 닫힌 봉의 종가가 선 위
   return `<article class="fcard"><div class="fh"><span class="fno">${no}</span><h3>${esc(C.name)}</h3><span class="st ${k}">${ICON[k]} ${esc(lab)}</span></div>
-    <p class="fdef">${esc(C.def)}</p>
+    <p class="fdef">${lns(C.def)}</p>
     <div class="fnum"><div><span>선</span><b class="num">${fmtF(f.line, unit)}</b></div><div><span>지금</span><b class="num">${fmtF(f.price, unit)}</b></div><div><span>대비</span><b class="num ${f.pct < 0 ? 'neg' : 'pos'}">${pct(f.pct)}</b></div></div>
     <p class="fprev"><span class="st ${held ? 'ok' : 'no'}">${held ? '✓ 직전 봉 수성' : '✕ 직전 봉 이탈'}</span><span>직전 ${esc(f.tf)}(${md(f.prev.d)} 시작)은 ${md(f.bar)} 09:00 KST에 종가 ${fmtF(f.prev.close, unit)}, 선 ${held ? '위' : '아래'} ${pct(f.prev.pct)}에서 닫혔습니다.</span></p>
     <p class="fwhy">${esc(why)}. 이번 ${esc(f.tf)}(${md(f.bar)} 시작, ${f.days}일째)은 <b>${esc(md(f.closes_at.slice(0, 10)))} 09:00 KST</b>에 닫힙니다. 장중 저가 ${fmtF(f.low, unit)}(${pct(f.pct_low)}).</p>
     ${fChart(f, opt)}
     <div class="fleg"><span class="lp">종가</span><span class="ll">선</span>${opt.marks ? '<span class="lk">기준 고가</span>' : ''}</div>
-    <ul class="fmeta"><li>앞선 시험: ${esc(tst || '없음')}</li>${(C.notes || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-    ${(C.hand || []).length ? handBox('손 메모', C.age, C.old, `<ul class="fmeta">${C.hand.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`) : ''}
+    <ul class="fmeta"><li>앞선 시험: ${esc(tst || '없음')}</li>${(C.notes || []).map(x => `<li>${lns(x)}</li>`).join('')}</ul>
+    ${(C.hand || []).length ? handBox('손 메모', C.age, C.old, `<ul class="fmeta">${C.hand.map(x => `<li>${lns(x)}</li>`).join('')}</ul>`) : ''}
     ${fTable(f, unit)}</article>`;
 }
 function renderFocus(s, latest) {
@@ -195,9 +233,9 @@ function renderFocus(s, latest) {
     ${fCard('②', e, Object.assign({}, C.eth, hand, { notes: eNotes, hand: C.eth.notes }), 'eth', { log: false, label: `ETHUSD 10일봉 종가와 365SMA. 지금 ${e.price}, 선 ${e.line}` })}
     <article class="fcard"><div class="fh"><span class="fno">③</span><h3>${esc(u.name)}</h3><span class="st unk">${ICON.unk} ${esc(u.status)}</span></div>
       <p class="fdef">${esc(u.def)}</p>
-      ${handBox('손으로 적은 관측', hand.age, hand.old, `<ul class="fmeta">${u.obs.map(x => `<li>${g(x.g)} ${esc(x.t)}</li>`).join('')}</ul>`)}
+      ${handBox('손으로 적은 관측', hand.age, hand.old, `<ul class="fmeta">${u.obs.map(x => `<li>${lns(x.t, g(x.g) + ' ')}</li>`).join('')}</ul>`)}
       ${later}
-      <p class="fwhy">${esc(u.note)}</p></article>
+      <p class="fwhy">${lns(u.note)}</p></article>
   </div><div class="src" style="margin-top:8px">${esc(b.src)} · ${esc(e.src)} · ${esc(F.asof)} KST 계산 · ${srcs(C.src)}</div>`;
   fHover(el.querySelectorAll('.fcard')[0], b, 'btc'); fHover(el.querySelectorAll('.fcard')[1], e, 'eth');
 }
@@ -225,9 +263,9 @@ function feedHtml(bs, more) {
     const top = Object.keys(cnt).sort((x, y) => cnt[y] - cnt[x]).slice(0, 2);
     const t0 = fmtT(b.t0), t1 = fmtT(b.t1), span = b.t1 - b.t0 < 6e4 ? t0 : t0.split(' ')[0] === t1.split(' ')[0] ? t0 + '~' + t1.split(' ')[1] : t0 + ' ~ ' + t1;
     return `<li><div class="fm"><b class="num">${span}</b><span>글 ${b.posts.length}개</span>${top.map(i => `<span class="chip">${esc(L(i))}</span>`).join('')}</div>
-      <div class="ft1">${esc(lead.title)}</div>
-      ${k === 0 ? `<div class="fg">${g(lead.g)}${esc(lead.gist)}</div>` : ''}
-      ${k === 0 && tail !== lead ? `<div class="fl2"><span class="w">이 묶음의 마지막 글 ${t1.split(' ')[1]}</span> ${esc(tail.title)}</div>` : ''}
+      <div class="ft1">${lns(lead.title)}</div>
+      ${k === 0 ? `<div class="fg">${lns(lead.gist, g(lead.g))}</div>` : ''}
+      ${k === 0 && tail !== lead ? `<div class="fl2"><span class="w">이 묶음의 마지막 글 ${t1.split(' ')[1]}</span> ${lnsInline(tail.title)}</div>` : ''}
       <div class="src">근거 ${esc(lead.src)}</div></li>`;
   }).join('')}</ul>`;
 }
@@ -243,9 +281,9 @@ function renderNow(s, latest) {
     return;
   }
   const c = NOW.curated.now, tN = srcT(c.src), old = isOld(tN, 'now');
-  const hand = `<p class="headline${c.headline.length > 110 ? ' long' : ''}">${esc(c.headline)}</p>
-      <ul class="pts">${c.points.map(p => `<li>${g(p.g)}<span>${esc(p.t)}</span></li>`).join('')}</ul>
-      <div class="unv"><b>확인 못 한 것</b><ul class="pts" style="margin-top:4px">${c.unverified.map(u => `<li>${g('미확인')}<span>${esc(u)}</span></li>`).join('')}</ul></div>
+  const hand = `<p class="headline${c.headline.length > 110 ? ' long' : ''}">${lns(c.headline)}</p>
+      <ul class="pts">${c.points.map(p => `<li>${g(p.g)}<span>${lns(p.t)}</span></li>`).join('')}</ul>
+      <div class="unv"><b>확인 못 한 것</b><ul class="pts" style="margin-top:4px">${c.unverified.map(u => `<li>${g('미확인')}<span>${lns(u)}</span></li>`).join('')}</ul></div>
       <div style="margin-top:8px">${srcs(c.src)}</div>`;
   const newer = tN == null ? [] : bs.filter(b => b.t0 > tN + 30 * 6e4);
   if (old || tN == null) {
@@ -269,8 +307,8 @@ function splitView(text) {
 }
 function viewHtml(cur, keep = 2) {
   const es = splitView(cur.view);
-  if (es.length <= 1) return `<p class="view">${g(cur.g)}${esc(cur.view)}</p>`;
-  const li = e => `<li><b class="vd num">${esc(e.d || '앞선 기록')}</b><span>${esc(e.t)}</span></li>`;
+  if (es.length <= 1) return `<p class="view">${lns(cur.view, g(cur.g))}</p>`;
+  const li = e => `<li><b class="vd num">${esc(e.d || '앞선 기록')}</b><span>${lns(e.t)}</span></li>`;
   return `<div class="viewl">${g(cur.g)}<ul class="vlist">${es.slice(0, keep).map(li).join('')}</ul></div>
     ${es.length > keep ? `<details class="drawer fold"><summary>앞선 기록 ${es.length - keep}개</summary><ul class="vlist">${es.slice(keep).map(li).join('')}</ul></details>` : ''}`;
 }
@@ -279,7 +317,7 @@ function condHtml(list, keep = 4) {
   // 형식이 틀린 항목(글자만 적힌 조건)도 버리지 않고 '대기' 조건으로 보인다
   const cs = (list || []).map(c => typeof c === 'string' ? { t: c, s: '대기' } : c).filter(c => c && (c.t || c.s));
   if (!cs.length) return '';
-  const li = c => { const k = ST(c.s); return `<li><span class="st ${k}">${ICON[k]} ${esc(c.s || '대기')}</span><span>${esc(c.t)}</span>${c.n ? `<span class="n">${esc(c.n)}</span>` : ''}</li>`; };
+  const li = c => { const k = ST(c.s); return `<li><span class="st ${k}">${ICON[k]} ${esc(c.s || '대기')}</span><span>${lns(c.t)}</span>${c.n ? `<span class="n">${lns(String(c.n).split(' / ').join('\n'))}</span>` : ''}</li>`; };
   const live = cs.filter(c => !DONE.test(c.s)), done = cs.filter(c => DONE.test(c.s));
   const head = live.slice(0, keep), rest = live.slice(keep).concat(done);
   return `${head.length ? `<ul class="cond">${head.map(li).join('')}</ul>` : ''}
@@ -318,7 +356,7 @@ function renderThesis(s, latest) {
   const rec = latest && TI && TI.view ? handBox('THESIS 사안 기록', age(srcT(TI.src), 'issue'), false,
     viewHtml(TI, 1) + ((TI.cond || []).length ? `<details class="drawer fold"><summary>이 기록에 딸린 조건 ${TI.cond.length}개</summary>${condHtml(TI.cond, 99)}</details>` : '')) : '';
   el.innerHTML = `<div class="slotlabel">THESIS 계기판 · 사용자 판단 틀</div>
-    <p class="view" style="margin:0 0 10px">${esc(idea)}</p>
+    <p class="view" style="margin:0 0 10px">${lns(idea)}</p>
     ${latest ? thGauges(T) + handBox('조건 판정 · 손으로 쓴 문장', age(tC, 'thesis'), isOld(tC, 'thesis'), condHtml(C.cond, 99)) + rec
       : '<p class="why2" style="margin:0">조건 판정은 최신 판에만 있습니다. 아래 표는 그 날까지 닫힌 봉만 보여 줍니다.</p>'}
     <div class="tgrid">
@@ -326,7 +364,7 @@ function renderThesis(s, latest) {
         <thead><tr><th>주봉</th><th>종가</th><th>208주</th><th>대비</th></tr></thead><tbody>${rowsW}</tbody></table></div>
       <div class="scrollx"><table class="tbl"><caption class="sr">알트 7종 365일선 대비</caption><thead><tr><th>알트 7종</th><th>365선</th><th>종가일</th></tr></thead><tbody>${alts}</tbody></table></div>
     </div>
-    ${latest ? `<details class="drawer" style="margin-top:10px"><summary>반대 근거 ${C.against.length}개</summary><ul class="against">${C.against.map(a => `<li>${esc(a)}</li>`).join('')}</ul></details>` : ''}
+    ${latest ? `<details class="drawer" style="margin-top:10px"><summary>반대 근거 ${C.against.length}개</summary><ul class="against">${C.against.map(a => `<li>${lns(a)}</li>`).join('')}</ul></details>` : ''}
     <div class="src" style="margin-top:8px">${esc(T.src)} · ${esc(T.asof)} KST · USDT.D는 TradingView 값이라 이 사이트가 받지 않습니다</div>`;
 }
 
@@ -362,7 +400,7 @@ function renderCards(s, latest) {
     // 해석은 가장 새로운 두 항목만 펼치고, 앞선 기록과 남은 조건은 접어 둔다
     const body = cur
       ? viewHtml(cur) + condHtml(cur.cond)
-      : last ? `<p class="view">${g(last.g)}<span class="w" style="color:var(--ink-3);font-size:12px">${md(last.ts.slice(0, 10))} ${WHO[last.who] || ''} · </span>${esc(last.gist)}</p>` : '<p class="view empty">근거 글 없음</p>';
+      : last ? `<p class="view">${lns(last.gist, `${g(last.g)}<span class="w" style="color:var(--ink-3);font-size:12px">${md(last.ts.slice(0, 10))} ${WHO[last.who] || ''} · </span>`)}</p>` : '<p class="view empty">근거 글 없음</p>';
     const ch = s.ch.find(c => c.i === id && (c.t === '올라옴' || c.t === '보류'));
     return `<article class="card" id="card-${id}">
       <div class="c1"><span class="rank">${n + 1}</span><h3>${esc(meta.label)} <span class="kind">${esc(meta.kind)}</span></h3>${deltaOf(id, n)}<span class="chip ${s.status[id]}">${esc(s.status[id])}</span></div>
@@ -377,7 +415,7 @@ function renderCards(s, latest) {
 function drawer(id, d, posts) {
   const cnt = v => countIn(v, id, d, 7);
   return `<details class="drawer"><summary>근거 서랍 · 최근 글 ${posts.length}개</summary>
-    <ul class="ev">${posts.map(p => `<li><span class="who ${p.who}">${WHO[p.who] || p.who}</span> <span class="t">${esc(p.title)}</span> ${g(p.g)}<br><span class="w">${esc(p.ts)} · ${KIND[p.kind] || p.kind} · 근거 ${esc(p.src)}</span><br>${esc(p.gist)}</li>`).join('') || '<li class="empty">없음</li>'}</ul>
+    <ul class="ev">${posts.map(p => `<li><span class="who ${p.who}">${WHO[p.who] || p.who}</span> <span class="t">${lnsInline(p.title)}</span> ${g(p.g)}<br><span class="w">${esc(p.ts)} · ${KIND[p.kind] || p.kind} · 근거 ${esc(p.src)}</span><div class="eg">${lns(p.gist)}</div></li>`).join('') || '<li class="empty">없음</li>'}</ul>
     <div class="jump"><button class="btn" data-i="${id}">이 사안 이야기 보기 (판정 ${cnt('ledger')} · 가격선 ${cnt('ladder')} · 정정 ${cnt('radar')} · 일정 ${cnt('catalysts')})</button></div>
   </details>`;
 }
@@ -464,7 +502,7 @@ async function renderKol(s, latest) {
     <span style="margin-left:8px">성향</span>${['', '강세', '약세', '혼합', '중립'].map(k => `<button type="button" class="fchip ${KQ.st === k ? 'on' : ''}" data-kst="${k}">${k || '전체'}</button>`).join('')}
     ${KQ.who ? `<button type="button" class="fchip on" data-who="">${esc(KQ.who)} ✕</button>` : ''}<span class="mute">${rows.length}개</span></div>
     <ul class="kfeed">${rows.slice(0, KQ.n).map(r => `<li><div class="km"><span class="kd">${esc((r.src_ts || '').slice(5, 16))}</span>${r.handle ? `<a href="https://x.com/${esc(r.handle.replace(/^@/, ''))}" target="_blank" rel="noopener noreferrer">${esc(r.handle)}</a>${r.name ? ` <span class="mute">${esc(r.name)}</span>` : ''}` : `<b>${esc(r.name || '이름 없음')}</b>`}<span class="ks ${STC[r.stance] || 'knt'}">${esc(r.stance)}</span>${(r.assets || []).map(a => `<span class="chip">${esc(a)}</span>`).join('')}${r.likes ? `<span class="mute">♥ ${r.likes}</span>` : ''}</div>
-      <div class="kc">${r.topic ? `<b>${esc(r.topic)}</b> · ` : ''}${esc(r.claim)}</div>
+      <div class="kc">${lns(r.claim, r.topic ? `<b>${esc(r.topic)}</b> · ` : '')}</div>
       ${(r.levels || []).filter(l => l.role !== '목표 주장').length ? `<div class="kl">그 사람이 든 가격(주장): ${r.levels.filter(l => l.role !== '목표 주장').map(lv).join(' · ')}</div>` : ''}
       <div class="kx">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">X 원문</a> · ` : ''}${srcs(r.src)}</div></li>`).join('') || '<li class="empty">조건에 맞는 글이 없습니다.</li>'}</ul>
     ${rows.length > KQ.n ? `<button class="btn more" type="button" id="kmore">더 보기 (남은 ${rows.length - KQ.n})</button>` : ''}`;
