@@ -318,6 +318,11 @@ function condHtml(list, keep = 4) {
   const cs = (list || []).map(c => typeof c === 'string' ? { t: c, s: '대기' } : c).filter(c => c && (c.t || c.s));
   if (!cs.length) return '';
   const li = c => { const k = ST(c.s); return `<li><span class="st ${k}">${ICON[k]} ${esc(c.s || '대기')}</span><span>${lns(c.t)}</span>${c.n ? `<span class="n">${lns(String(c.n).split(' / ').join('\n'))}</span>` : ''}</li>`; };
+  // 묶음(grp)이 붙은 조건은 묶음마다 제목을 달고 모두 펼친다(12/25 사용자: 자금 순환 추적 9항목을 3묶음 그대로)
+  if (cs.some(c => c.grp)) {
+    const gs = [...new Set(cs.map(c => c.grp || ''))];
+    return gs.map(gn => `<div class="cgrp">${gn ? `<b class="cgh">${esc(gn)}</b>` : ''}<ul class="cond">${cs.filter(c => (c.grp || '') === gn).map(li).join('')}</ul></div>`).join('');
+  }
   const live = cs.filter(c => !DONE.test(c.s)), done = cs.filter(c => DONE.test(c.s));
   const head = live.slice(0, keep), rest = live.slice(keep).concat(done);
   return `${head.length ? `<ul class="cond">${head.map(li).join('')}</ul>` : ''}

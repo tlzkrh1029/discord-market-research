@@ -51,6 +51,8 @@ ISSUES = [
        kw=r'셀트리온|Celltrion|068270|짐펜트라|Zymfentra|옴리클로|서정진', assets=['CELLTRION'], pw=1.0),
   dict(id='ai_agents', label='AI 에이전트 토큰 VVV·KITE', kind='섹터', tags=['ai_agents', 'venice', 'kite'],
        kw=r'(?-i:\bVVV\b)|Venice|베니스|(?-i:\bKITE\b)|카이트|AI 에이전트|ai agent|\bVIRTUAL\b|PIPPIN|Gensyn|x402', assets=[], pw=1.0),
+  dict(id='flow_watch', label='자금 순환 추적: ANT → 크립토', kind='수급', tags=['anthropic_ipo', 'etf_flows'],
+       kw=r'자금 순환|출발지|도착지|보호예수|익절금|로테이션|부의 효과|ANT/IBIT|GBTC/NVDA', assets=['BTC'], pw=0.6),
   dict(id='wlfi', label='WLFI·USD1 급락·디페그·Dolomite', kind='사고', tags=['wlfi'],
        kw=r'WLFI|USD1|World Liberty|월드 ?리버티|Dolomite|돌로마이트|저스틴 선|Justin Sun', assets=['WLFI', 'USD1', 'DOLO'], pw=1.0),
   dict(id='alt_supply', label='알트 수급·언락·바이백', kind='섹터', tags=['altseason', 'supply_overhang', 'buyback_tokenomics', 'btcfi'],
